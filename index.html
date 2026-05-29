@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CJ_Dev Fitness — FORGE Fitness & Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0A0A0A;--s1:#111;--s2:#181818;--acc:#E8F400;--acc2:#C4D000;--text:#F5F5F0;--muted:#777;--bdr:#222;--red:#E03030}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 60px;height:68px;background:rgba(10,10,10,.97);border-bottom:1px solid var(--bdr)}
+.logo{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:0.08em}.logo span{color:var(--acc)}
+.nav-links{display:flex;gap:28px}.nav-links a{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);transition:color .2s;font-weight:500}.nav-links a:hover{color:var(--acc)}
+.nav-btn{font-family:'Anton',sans-serif;background:var(--acc);color:#0A0A0A;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:9px 20px;transition:all .2s}.nav-btn:hover{background:var(--acc2)}
+.nav-toggle{display:none;background:none;border:none;color:var(--acc);font-size:22px;cursor:pointer}
+.mob{display:none;position:fixed;top:68px;left:0;right:0;z-index:99;background:var(--s1);border-bottom:1px solid var(--bdr);flex-direction:column;padding:16px 24px}
+.mob.open{display:flex}.mob a{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);padding:13px 0;border-bottom:1px solid var(--bdr)}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:90px 60px;position:relative;overflow:hidden;background:#0A0A0A}
+.hero-bg-num{position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-family:'Anton',sans-serif;font-size:400px;color:rgba(232,244,0,.03);line-height:1;pointer-events:none}
+.hero-line{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-label{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.hero-label::before{content:'';width:32px;height:2px;background:var(--acc)}
+.hero h1{font-family:'Anton',sans-serif;font-size:clamp(68px,10vw,130px);line-height:.88;letter-spacing:0.02em;margin-bottom:20px;text-transform:uppercase}
+.hero h1 .lime{color:var(--acc)}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:36px;max-width:460px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-lime{font-family:'Anton',sans-serif;background:var(--acc);color:#0A0A0A;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;transition:all .2s}
+.btn-lime:hover{background:var(--acc2);transform:translateY(-2px)}
+.btn-wire{border:1px solid var(--bdr);color:var(--muted);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;padding:14px 28px;transition:all .2s}
+.btn-wire:hover{border-color:var(--acc);color:var(--acc)}
+.hero-stats{position:absolute;right:60px;bottom:80px;z-index:1;display:flex;gap:36px}
+.hstat{text-align:right}
+.hstat-n{font-family:'Anton',sans-serif;font-size:46px;color:var(--acc);line-height:1}
+.hstat-l{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+/* PROGRAMS */
+.prog-bg{background:var(--s1);position:relative;z-index:1}
+.section{max-width:1100px;margin:0 auto;padding:88px 60px;position:relative;z-index:1}
+.sec-ey{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.sec-ey::before{content:'';width:24px;height:2px;background:var(--acc)}
+.sec-t{font-family:'Anton',sans-serif;font-size:clamp(38px,5vw,60px);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:48px;line-height:1}
+.sec-t .l{color:var(--acc)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.prog-card{background:var(--s2);padding:32px 26px;border-top:3px solid transparent;transition:all .2s;cursor:pointer}
+.prog-card:hover{border-top-color:var(--acc);background:#1e1e1e}
+.prog-icon{font-size:36px;margin-bottom:14px}
+.prog-name{font-family:'Anton',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px}
+.prog-desc{font-size:13px;color:var(--muted);line-height:1.7}
+.prog-detail{margin-top:12px;font-size:11px;color:var(--acc);font-weight:600;letter-spacing:0.08em}
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price-card{background:var(--s1);border:1px solid var(--bdr);padding:28px 22px;display:flex;flex-direction:column;transition:all .2s}
+.price-card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.price-card.popular{border-color:var(--acc);position:relative}
+.price-card.popular::before{content:'MOST POPULAR';position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--acc);color:#0A0A0A;font-family:'Anton',sans-serif;font-size:9px;letter-spacing:0.14em;padding:4px 12px;white-space:nowrap}
+.price-tier{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.price-amt{font-family:'Anton',sans-serif;font-size:46px;color:var(--text);line-height:1;margin-bottom:4px}
+.price-amt span{font-size:16px;color:var(--muted);font-family:'Barlow',sans-serif;font-weight:400}
+.price-note{font-size:11px;color:var(--muted);margin-bottom:18px}
+.price-feats{list-style:none;display:flex;flex-direction:column;gap:8px;flex:1;margin-bottom:20px}
+.price-feats li{font-size:12px;color:var(--muted);padding-left:14px;position:relative;line-height:1.5}
+.price-feats li::before{content:'→';position:absolute;left:0;color:var(--acc);font-size:11px}
+.price-feats li.on{color:var(--text)}
+.price-btn{font-family:'Anton',sans-serif;text-align:center;border:1px solid var(--bdr);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:11px;transition:all .2s;color:var(--muted)}
+.price-btn:hover,.price-btn.p{background:var(--acc);border-color:var(--acc);color:#0A0A0A}
+/* TRAINERS */
+.train-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.train-card{background:var(--s1);border:1px solid var(--bdr);padding:26px;text-align:center;transition:all .2s}
+.train-card:hover{border-color:var(--acc)}
+.train-av{width:76px;height:76px;border-radius:50%;background:var(--s2);border:3px solid var(--acc);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.train-name{font-family:'Anton',sans-serif;font-size:20px;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px}
+.train-spec{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.train-bio{font-size:12px;color:var(--muted);line-height:1.7}
+/* REVIEWS */
+.rev-bg{background:var(--s1)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev-card{background:var(--s2);padding:24px;border:1px solid var(--bdr)}
+.rev-stars{color:var(--acc);font-size:14px;margin-bottom:10px}
+.rev-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;font-style:italic}
+.rev-name{font-family:'Anton',sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:0.06em}
+/* CTA */
+.cta{background:var(--acc);padding:72px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:28px;position:relative;z-index:1}
+.cta h2{font-family:'Anton',sans-serif;font-size:clamp(36px,5vw,60px);text-transform:uppercase;color:#0A0A0A;line-height:1}
+.cta p{font-size:13px;color:rgba(10,10,10,.6);margin-top:8px}
+.cta-btn{font-family:'Anton',sans-serif;background:#0A0A0A;color:var(--acc);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;padding:16px 32px;transition:all .2s;white-space:nowrap}
+.cta-btn:hover{background:#1a1a1a}
+footer{background:var(--s1);border-top:1px solid var(--bdr);padding:44px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;position:relative;z-index:1}
+.flogo{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:0.08em}.flogo span{color:var(--acc)}
+.flinks{display:flex;gap:18px}.flinks a{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color .2s}.flinks a:hover{color:var(--acc)}
+.built{background:#050505;color:rgba(255,255,255,.2);text-align:center;padding:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;position:relative;z-index:1}
+.built a{color:var(--acc)}
+@media(max-width:900px){nav{padding:0 20px}.nav-links,.nav-btn{display:none}.nav-toggle{display:block}.hero{padding:90px 20px 60px}.hero-stats{display:none}.hero-bg-num{display:none}.section{padding:60px 20px}.prog-grid,.price-grid,.train-grid,.rev-grid{grid-template-columns:1fr 1fr}.cta{padding:48px 20px;flex-direction:column;align-items:flex-start}footer{padding:36px 20px;flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.prog-grid,.price-grid,.train-grid,.rev-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">FORGE <span>FIT</span></div>
+  <div class="nav-links"><a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#trainers">Trainers</a><a href="#join">Join Now</a></div>
+  <a class="nav-btn" href="#join">Join Now</a>
+  <button class="nav-toggle" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#programs" onclick="document.getElementById('mob').classList.remove('open')">Programs</a>
+  <a href="#pricing" onclick="document.getElementById('mob').classList.remove('open')">Pricing</a>
+  <a href="#trainers" onclick="document.getElementById('mob').classList.remove('open')">Trainers</a>
+  <a href="#join" onclick="document.getElementById('mob').classList.remove('open')">Join Now</a>
+</div>
+<section class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-bg-num">24</div>
+  <div class="hero-content">
+    <div class="hero-label">Transform. Push. Conquer.</div>
+    <h1>TRAIN<br><span class="lime">HARDER.</span><br>LIVE BETTER.</h1>
+    <p class="hero-sub">FORGE Fitness is the no-excuses training facility where real results get built. Expert coaches, premium equipment, and a community that pushes you further.</p>
+    <div class="hero-actions">
+      <a class="btn-lime" href="#join">Start Free Trial</a>
+      <a class="btn-wire" href="#programs">Our Programs</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">1,400+</div><div class="hstat-l">Active Members</div></div>
+    <div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">Access</div></div>
+    <div class="hstat"><div class="hstat-n">8</div><div class="hstat-l">Expert Coaches</div></div>
+  </div>
+</section>
+<div class="prog-bg" id="programs">
+<section class="section">
+  <div class="sec-ey">What We Offer</div>
+  <div class="sec-t">TRAINING <span class="l">PROGRAMS</span></div>
+  <div class="prog-grid">
+    <div class="prog-card"><div class="prog-icon">🏋️</div><div class="prog-name">Strength & Power</div><div class="prog-desc">Progressive overload programming designed to build raw strength and muscle mass systematically.</div><div class="prog-detail">5 days/week · All levels</div></div>
+    <div class="prog-card"><div class="prog-icon">🔥</div><div class="prog-name">HIIT & Conditioning</div><div class="prog-desc">High-intensity interval training to torch calories, boost cardio, and shred body fat fast.</div><div class="prog-detail">3–5 sessions/week</div></div>
+    <div class="prog-card"><div class="prog-icon">🥊</div><div class="prog-name">Combat Fitness</div><div class="prog-desc">Boxing, Muay Thai fundamentals, and MMA conditioning that's as fun as it is effective.</div><div class="prog-detail">Group & 1-on-1 available</div></div>
+    <div class="prog-card"><div class="prog-icon">🧘</div><div class="prog-name">Mobility & Recovery</div><div class="prog-desc">Targeted flexibility, yoga-inspired movement, and active recovery sessions to keep you training.</div><div class="prog-detail">Daily recovery classes</div></div>
+    <div class="prog-card"><div class="prog-icon">🏃</div><div class="prog-name">Functional Athletics</div><div class="prog-desc">Sport-specific performance training combining speed, agility, and explosive power development.</div><div class="prog-detail">For athletes & competitors</div></div>
+    <div class="prog-card"><div class="prog-icon">🌱</div><div class="prog-name">Beginners Bootcamp</div><div class="prog-desc">Zero experience needed. A structured 6-week entry program that builds confidence and habits.</div><div class="prog-detail">6-week progressive plan</div></div>
+  </div>
+</section>
+</div>
+<section class="section" id="pricing">
+  <div class="sec-ey">Membership Plans</div>
+  <div class="sec-t">SIMPLE <span class="l">PRICING</span></div>
+  <div class="price-grid">
+    <div class="price-card"><div class="price-tier">Basic</div><div class="price-amt">$39<span>/mo</span></div><div class="price-note">Gym access only</div><ul class="price-feats"><li class="on">24/7 Gym Access</li><li class="on">Locker & Shower</li><li class="on">Free Weights & Machines</li><li>Group Classes</li><li>Coaching Sessions</li></ul><a class="price-btn" href="#join">Get Started</a></div>
+    <div class="price-card popular"><div class="price-tier">Pro</div><div class="price-amt">$69<span>/mo</span></div><div class="price-note">Most popular plan</div><ul class="price-feats"><li class="on">Everything in Basic</li><li class="on">Unlimited Group Classes</li><li class="on">2 Coaching Sessions/mo</li><li class="on">Nutrition Guidance</li><li>Personal Programming</li></ul><a class="price-btn p" href="#join">Join Now</a></div>
+    <div class="price-card"><div class="price-tier">Elite</div><div class="price-amt">$109<span>/mo</span></div><div class="price-note">Full access + coaching</div><ul class="price-feats"><li class="on">Everything in Pro</li><li class="on">Unlimited 1-on-1 Coaching</li><li class="on">Custom Meal Plan</li><li class="on">Body Composition Tracking</li><li class="on">Priority Booking</li></ul><a class="price-btn" href="#join">Go Elite</a></div>
+  </div>
+</section>
+<div class="prog-bg" id="trainers">
+<section class="section">
+  <div class="sec-ey">Expert Coaches</div>
+  <div class="sec-t">MEET YOUR <span class="l">TRAINERS</span></div>
+  <div class="train-grid">
+    <div class="train-card"><div class="train-av">💪</div><div class="train-name">Coach Alex Reed</div><div class="train-spec">Strength & Powerlifting</div><div class="train-bio">Former national powerlifter. 10 years coaching clients from beginners to competitive athletes.</div></div>
+    <div class="train-card"><div class="train-av">🔥</div><div class="train-name">Coach Mia Torres</div><div class="train-spec">HIIT & Fat Loss</div><div class="train-bio">NASM-certified. Specializes in body transformation, conditioning programs, and nutrition coaching.</div></div>
+    <div class="train-card"><div class="train-av">🥊</div><div class="train-name">Coach Liam Nash</div><div class="train-spec">Combat & Conditioning</div><div class="train-bio">Pro Muay Thai background. Brings elite combat conditioning methodology to every session.</div></div>
+  </div>
+</section>
+</div>
+<div class="rev-bg">
+<section class="section">
+  <div class="sec-ey">Member Stories</div>
+  <div class="sec-t">REAL <span class="l">RESULTS</span></div>
+  <div class="rev-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Lost 22kg in 5 months with Coach Mia. The programming, nutrition guidance, and community here are unreal."</div><div class="rev-name">Brandon H.</div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"FORGE is the only gym I've ever stuck with. The trainers actually care about your progress, not just your wallet."</div><div class="rev-name">Samantha K.</div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Went from never lifting a weight to deadlifting 140kg in 8 months. Alex's programming changed everything."</div><div class="rev-name">Derek O.</div></div>
+  </div>
+</section>
+</div>
+<div class="cta" id="join">
+  <div><h2>FIRST WEEK FREE.<br>NO EXCUSES.</h2><p>Try FORGE for 7 days — all classes, all access, zero commitment.</p></div>
+  <a class="cta-btn" href="mailto:join@forgefit.com">Claim Free Trial →</a>
+</div>
+<footer>
+  <div><div class="flogo">FORGE <span>FIT</span></div><div style="font-size:11px;color:var(--muted);margin-top:5px">Open 24/7 · 789 Power Blvd · (555) 400-3333</div></div>
+  <div class="flinks"><a href="#">Programs</a><a href="#">Pricing</a><a href="#">Trainers</a><a href="#">Contact</a></div>
+  <div style="font-size:10px;color:var(--muted)">© 2025 FORGE Fitness & Training</div>
+</footer>
+<div class="built">Website designed &amp; built by <a href="#">CJ_Dev</a> · Available for your business</div>
+</body></html>
